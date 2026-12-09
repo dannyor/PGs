@@ -4,6 +4,70 @@
   "title": "dSlice review descriptor v1",
   "type": "object",
   "additionalProperties": false,
+  "$defs": {
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "line", "column"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "line": { "type": "integer", "minimum": 1 },
+        "column": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "sequenceStep": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "id", "from", "to", "methodId", "label"],
+          "properties": {
+            "type": { "const": "call" },
+            "id": { "type": "string", "minLength": 1 },
+            "from": { "type": "string", "minLength": 1 },
+            "to": { "type": "string", "minLength": 1 },
+            "methodId": { "type": "string", "minLength": 1 },
+            "label": { "type": "string", "minLength": 1 },
+            "children": { "type": "array", "items": { "$ref": "#/$defs/sequenceStep" } }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "id", "label", "branches"],
+          "properties": {
+            "type": { "const": "parallel" },
+            "id": { "type": "string", "minLength": 1 },
+            "label": { "type": "string", "minLength": 1 },
+            "branches": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["label", "steps"],
+                "properties": {
+                  "label": { "type": "string", "minLength": 1 },
+                  "steps": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/sequenceStep" } }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "id", "owner", "label"],
+          "properties": {
+            "type": { "enum": ["state", "io"] },
+            "id": { "type": "string", "minLength": 1 },
+            "owner": { "type": "string", "minLength": 1 },
+            "label": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    }
+  },
   "required": ["schemaVersion", "id", "title", "promise", "workspaceId", "scenarios", "items"],
   "properties": {
     "schemaVersion": { "const": 1 },
@@ -21,7 +85,9 @@
         "properties": {
           "id": { "type": "string", "minLength": 1 },
           "title": { "type": "string", "minLength": 1 },
-          "behavior": { "type": "string", "minLength": 1 }
+          "behavior": { "type": "string", "minLength": 1 },
+          "complexity": { "enum": ["simple", "nested", "parallel", "durable"] },
+          "sequence": { "type": "array", "items": { "$ref": "#/$defs/sequenceStep" } }
         }
       }
     },
@@ -46,14 +112,36 @@
             "description": "The AI-declared behavioral outcome, rule, responsibility, or invariant this item is intended to realize or prove. This is the primary human-review claim, not merely a reason for including the item."
           },
           "scenarioIds": { "type": "array", "minItems": 1, "items": { "type": "string" } },
-          "location": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": ["path", "line", "column"],
-            "properties": {
-              "path": { "type": "string", "minLength": 1 },
-              "line": { "type": "integer", "minimum": 1 },
-              "column": { "type": "integer", "minimum": 1 }
+          "location": { "$ref": "#/$defs/location" }
+        }
+      }
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "role", "location", "methods"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "role": { "type": "string", "minLength": 1 },
+          "parentId": { "type": "string", "minLength": 1 },
+          "location": { "$ref": "#/$defs/location" },
+          "methods": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "name", "intent", "complexity", "location"],
+              "properties": {
+                "id": { "type": "string", "minLength": 1 },
+                "name": { "type": "string", "minLength": 1 },
+                "intent": { "type": "string", "minLength": 1 },
+                "complexity": { "enum": ["simple", "moderate", "complex"] },
+                "location": { "$ref": "#/$defs/location" }
+              }
             }
           }
         }

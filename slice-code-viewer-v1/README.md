@@ -110,12 +110,27 @@ Review descriptors use [`protocol/descriptor.schema.json`](protocol/descriptor.s
 
 ## Current implementation status
 
-The shared contract, local bridge and CLI, intent-centered native review view, structured human responses, event retrieval, and workspace-state restoration are implemented. The build and 34-test suite pass, and the full reservation-safety demonstration has run through code-server v4.138.0, including source navigation, understanding, questioning, view reopen, server restart, and restored progress with a fresh connection identity. Review status uses native theme icons, and every informational leaf navigates to related source evidence instead of appearing to be a dead control.
+The shared contract, local bridge and CLI, intent-centered native review view, structured human responses, event retrieval, and workspace-state restoration are implemented. All 32 extension/protocol tests pass. The sibling `viewer-demo-projects` package contributes 10 passing TypeScript demo tests plus two passing CTest executables for the C++ translation. Review status uses native theme icons, every informational leaf navigates to related source evidence, and the Review Canvas provides Review, Structure, and Sequence modes.
 
-The demonstration lives in [`examples/reservation-demo`](examples/reservation-demo). Generate its workspace-bound review descriptor with:
+The compact demonstration now lives in [`../viewer-demo-projects/reservation-demo`](../viewer-demo-projects/reservation-demo). From the sibling demo package, generate its workspace-bound review descriptor with:
 
 ```bash
-npm run demo:descriptor -- <workspace-id> <output.json>
+cd ../viewer-demo-projects
+npm run descriptor:reservation -- <workspace-id> <output.json>
+```
+
+The richer [`../viewer-demo-projects/structural-demo`](../viewer-demo-projects/structural-demo) contains twenty classes (`ClassA`–`ClassT`), twenty-two detailed methods, and four scenarios spanning simple, nested, parallel, and durable I/O flows. Generate its descriptor with:
+
+```bash
+cd ../viewer-demo-projects
+npm run descriptor:structural -- <workspace-id> <output.json>
+```
+
+[`../viewer-demo-projects/structural-demo-cpp`](../viewer-demo-projects/structural-demo-cpp) is a C++17 translation of the same hierarchy and scenarios using STL state, exceptions, `std::async`, CMake, and CTest. Generate its descriptor with:
+
+```bash
+cd ../viewer-demo-projects
+npm run descriptor:structural-cpp -- <workspace-id> <output.json>
 ```
 
 MS1 is under final human review. Slice 4 and milestone acceptance remain explicit human decisions rather than being inferred from passing automation.

@@ -1,0 +1,1130 @@
+{
+  "schemaVersion": 1,
+  "id": "structural-demo-cpp",
+  "title": "Structural demo — C++",
+  "workspaceRoot": "/Users/danorr01/projex/playgrounds/PGs/viewer-demo-projects/structural-demo-cpp",
+  "blocks": [
+    {
+      "id": "ClassA",
+      "kind": "class",
+      "name": "ClassA",
+      "role": "Main component",
+      "location": {
+        "path": "./include/structural_demo/core.h",
+        "line": 45,
+        "column": 1
+      }
+    },
+    {
+      "id": "ClassA.run",
+      "kind": "function",
+      "name": "run",
+      "role": "Own the end-to-end request lifecycle and completion boundary.",
+      "location": {
+        "path": "./src/core.cpp",
+        "line": 66,
+        "column": 1
+      },
+      "parentId": "ClassA"
+    },
+    {
+      "id": "ClassB",
+      "kind": "class",
+      "name": "ClassB",
+      "role": "Input gateway",
+      "location": {
+        "path": "./include/structural_demo/core.h",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "id": "ClassB.accept",
+      "kind": "function",
+      "name": "accept",
+      "role": "Reject empty input and normalize the external request boundary.",
+      "location": {
+        "path": "./src/core.cpp",
+        "line": 29,
+        "column": 1
+      },
+      "parentId": "ClassB"
+    },
+    {
+      "id": "ClassC",
+      "kind": "class",
+      "name": "ClassC",
+      "role": "Request parser",
+      "location": {
+        "path": "./include/structural_demo/core.h",
+        "line": 22,
+        "column": 1
+      }
+    },
+    {
+      "id": "ClassC.parse",
+      "kind": "function",
+      "name": "parse",
+      "role": "Convert serialized input into a validated domain request.",
+      "location": {
+        "path": "./src/core.cpp",
+        "line": 38,
+        "column": 1
+      },
+      "parentId": "ClassC"
+    },
+    {
+      "id": "ClassD",
+      "kind": "class",
+      "name": "ClassD",
+      "role": "Scenario router",
+      "location": {
+        "path": "./include/structural_demo/core.h",
+        "line": 31,
+        "column": 1
+      }
+    },
+    {
+      "id": "ClassD.route",
+      "kind": "function",
+      "name": "route",
+      "role": "Dispatch the request to the selected complexity path and normalize its result.",
+      "location": {
+        "path": "./src/core.cpp",
+        "line": 46,
+        "column": 1
+      },
+      "parentId": "ClassD"
+    },
+    {
+      "id": "ClassE",
+      "kind": "class",
+      "name": "ClassE",
+      "role": "Simple coordinator",
+      "location": {
+        "path": "./include/structural_demo/simple.h",
+        "line": 35,
+        "column": 1
+      }
+    },
+    {
+      "id": "ClassE.execute",
+      "kind": "function",
+      "name": "execute",
+      "role": "Coordinate a rule decision and one local state mutation.",
+      "location": {
+        "path": "./src/simple.cpp",
+        "line": 28,
+        "column": 1
+      },
+      "parentId": "ClassE"
+    },
+    {
+      "id": "ClassF",
+      "kind": "class",
+      "name": "ClassF",
+      "role": "Rule engine",
+      "location": {
+        "path": "./include/structural_demo/simple.h",
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
+      "id": "ClassF.evaluate",
+      "kind": "function",
+      "name": "evaluate",
+      "role": "Compute an adjusted value and acceptance decision from request content.",
+      "location": {
+        "path": "./src/simple.cpp",
+        "line": 8,
+        "column": 1
+      },
+      "parentId": "ClassF"
+    },
+    {
+      "id": "ClassG",
+      "kind": "class",
+      "name": "ClassG",
+      "role": "State mutator",
+      "location": {
+        "path": "./include/structural_demo/simple.h",
+        "line": 24,
+        "column": 1
+      }
+    },
+    {
+      "id": "ClassG.apply",
+      "kind": "function",
+      "name": "apply",
+      "role": "Persist a local account total and return the new state.",
+      "location": {
+        "path": "./src/simple.cpp",
+        "line": 16,
+        "column": 1
+      },
+      "parentId": "ClassG"
+    },
+    {
+      "id": "ClassG.read",
+      "kind": "function",
+      "name": "read",
+      "role": "Read current local state without mutation.",
+      "location": {
+        "path": "./src/simple.cpp",
+        "line": 23,
+        "column": 1
+      },
+      "parentId": "ClassG"
+    },
+    {
+      "id": "ClassH",
+      "kind": "class",
+      "name": "ClassH",
+      "role": "Nested coordinator",
+      "location": {
+        "path": "./include/structural_demo/nested.h",
+        "line": 57,
+        "column": 1
+      }
+    },
+    {
+      "id": "ClassH.execute",
+      "kind": "function",
+      "name": "execute",
+      "role": "Advance authorization, enrichment, calculation, and audit as one nested flow.",
+      "location": {
+        "path": "./src/nested.cpp",
+        "line": 49,
+        "column": 1
+      },
+      "parentId": "ClassH"
+    },
+    {
+      "id": "ClassI",
+      "kind": "class",
+      "name": "ClassI",
+      "role": "Authorization service",
+      "location": {
+        "path": "./include/structural_demo/nested.h",
+        "line": 14,
+        "column": 1
+      }
+    },
+    {
+      "id": "ClassI.authorize",
+      "kind": "function",
+      "name": "authorize",
+      "role": "Decide whether an account and amount may enter the nested flow.",
+      "location": {
+        "path": "./src/nested.cpp",
+        "line": 9,
+        "column": 1
+      },
+      "parentId": "ClassI"
+    },
+    {
+      "id": "ClassJ",
+      "kind": "class",
+      "name": "ClassJ",
+      "role": "Enrichment service",
+      "location": {
+        "path": "./include/structural_demo/nested.h",
+        "line": 23,
+        "column": 1
+      }
+    },
+    {
+      "id": "ClassJ.enrich",
+      "kind": "function",
+      "name": "enrich",
+      "role": "Normalize, deduplicate, and order request tags.",
+      "location": {
+        "path": "./src/nested.cpp",
+        "line": 15,
+        "column": 1
+      },
+      "parentId": "ClassJ"
+    },
+    {
+      "id": "ClassK",
+      "kind": "class",
+      "name": "ClassK",
+      "role": "Pricing service",
+      "location": {
+        "path": "./include/structural_demo/nested.h",
+        "line": 32,
+        "column": 1
+      }
+    },
+    {
+      "id": "ClassK.calculate",
+      "kind": "function",
+      "name": "calculate",
+      "role": "Apply multiple tag-dependent price transformations and bounds.",
+      "location": {
+        "path": "./src/nested.cpp",
+        "line": 29,
+        "column": 1
+      },
+      "parentId": "ClassK"
+    },
+    {
+      "id": "ClassL",
+      "kind": "class",
+      "name": "ClassL",
+      "role": "Audit service",
+      "location": {
+        "path": "./include/structural_demo/nested.h",
+        "line": 41,
+        "column": 1
+      }
+    },
+    {
+      "id": "ClassL.recordAudit",
+      "kind": "function",
+      "name": "record_audit",
+      "role": "Append an audit entry and expose its revision.",
+      "location": {
+        "path": "./src/nested.cpp",
+        "line": 43,
+        "column": 1
+      },
+      "parentId": "ClassL"
+    },
+    {
+      "id": "ClassM",
+      "kind": "class",
+      "name": "ClassM",
+      "role": "Parallel coordinator",
+      "location": {
+        "path": "./include/structural_demo/parallel.h",
+        "line": 42,
+        "column": 1
+      }
+    },
+    {
+      "id": "ClassM.execute",
+      "kind": "function",
+      "name": "execute",
+      "role": "Fan out three independent operations and merge their values.",
+      "location": {
+        "path": "./src/parallel.cpp",
+        "line": 29,
+        "column": 1
+      },
+      "parentId": "ClassM"
+    },
+    {
+      "id": "ClassN",
+      "kind": "class",
+      "name": "ClassN",
+      "role": "Primary reader",
+      "location": {
+        "path": "./include/structural_demo/parallel.h",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "id": "ClassN.readPrimary",
+      "kind": "function",
+      "name": "read_primary",
+      "role": "Read and derive the primary asynchronous value.",
+      "location": {
+        "path": "./src/parallel.cpp",
+        "line": 9,
+        "column": 1
+      },
+      "parentId": "ClassN"
+    },
+    {
+      "id": "ClassO",
+      "kind": "class",
+      "name": "ClassO",
+      "role": "Secondary reader",
+      "location": {
+        "path": "./include/structural_demo/parallel.h",
+        "line": 18,
+        "column": 1
+      }
+    },
+    {
+      "id": "ClassO.readSecondary",
+      "kind": "function",
+      "name": "read_secondary",
+      "role": "Read a secondary value derived from request metadata.",
+      "location": {
+        "path": "./src/parallel.cpp",
+        "line": 15,
+        "column": 1
+      },
+      "parentId": "ClassO"
+    },
+    {
+      "id": "ClassP",
+      "kind": "class",
+      "name": "ClassP",
+      "role": "Compute worker",
+      "location": {
+        "path": "./include/structural_demo/parallel.h",
+        "line": 27,
+        "column": 1
+      }
+    },
+    {
+      "id": "ClassP.compute",
+      "kind": "function",
+      "name": "compute",
+      "role": "Perform stateful numeric work in an independent branch.",
+      "location": {
+        "path": "./src/parallel.cpp",
+        "line": 22,
+        "column": 1
+      },
+      "parentId": "ClassP"
+    },
+    {
+      "id": "ClassQ",
+      "kind": "class",
+      "name": "ClassQ",
+      "role": "Durable coordinator",
+      "location": {
+        "path": "./include/structural_demo/durable.h",
+        "line": 47,
+        "column": 1
+      }
+    },
+    {
+      "id": "ClassQ.execute",
+      "kind": "function",
+      "name": "execute",
+      "role": "Load durable state, calculate the next revision, and commit three side effects in parallel.",
+      "location": {
+        "path": "./src/durable.cpp",
+        "line": 29,
+        "column": 1
+      },
+      "parentId": "ClassQ"
+    },
+    {
+      "id": "ClassR",
+      "kind": "class",
+      "name": "ClassR",
+      "role": "Repository",
+      "location": {
+        "path": "./include/structural_demo/durable.h",
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "id": "ClassR.load",
+      "kind": "function",
+      "name": "load",
+      "role": "Load a durable record or create its empty state.",
+      "location": {
+        "path": "./src/durable.cpp",
+        "line": 7,
+        "column": 1
+      },
+      "parentId": "ClassR"
+    },
+    {
+      "id": "ClassR.save",
+      "kind": "function",
+      "name": "save",
+      "role": "Persist the next record revision.",
+      "location": {
+        "path": "./src/durable.cpp",
+        "line": 14,
+        "column": 1
+      },
+      "parentId": "ClassR"
+    },
+    {
+      "id": "ClassS",
+      "kind": "class",
+      "name": "ClassS",
+      "role": "Journal",
+      "location": {
+        "path": "./include/structural_demo/durable.h",
+        "line": 27,
+        "column": 1
+      }
+    },
+    {
+      "id": "ClassS.append",
+      "kind": "function",
+      "name": "append",
+      "role": "Append an immutable journal representation of the committed state.",
+      "location": {
+        "path": "./src/durable.cpp",
+        "line": 19,
+        "column": 1
+      },
+      "parentId": "ClassS"
+    },
+    {
+      "id": "ClassT",
+      "kind": "class",
+      "name": "ClassT",
+      "role": "Notification gateway",
+      "location": {
+        "path": "./include/structural_demo/durable.h",
+        "line": 37,
+        "column": 1
+      }
+    },
+    {
+      "id": "ClassT.notify",
+      "kind": "function",
+      "name": "notify",
+      "role": "Deliver an asynchronous completion notification and track deliveries.",
+      "location": {
+        "path": "./src/durable.cpp",
+        "line": 24,
+        "column": 1
+      },
+      "parentId": "ClassT"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "Scenario1",
+      "title": "Simple pipeline",
+      "actor": "StructuralSystem caller",
+      "startingState": "The account has no local accumulated value.",
+      "action": "The caller submits a valid request through the simple route.",
+      "result": "The accepted adjusted value is applied to the account state.",
+      "participants": [
+        {
+          "blockId": "ClassA",
+          "role": "main component"
+        },
+        {
+          "blockId": "ClassA.run",
+          "role": "Own the end-to-end request lifecycle and completion boundary."
+        },
+        {
+          "blockId": "ClassB",
+          "role": "input gateway"
+        },
+        {
+          "blockId": "ClassB.accept",
+          "role": "Reject empty input and normalize the external request boundary."
+        },
+        {
+          "blockId": "ClassC",
+          "role": "request parser"
+        },
+        {
+          "blockId": "ClassC.parse",
+          "role": "Convert serialized input into a validated domain request."
+        },
+        {
+          "blockId": "ClassD",
+          "role": "scenario router"
+        },
+        {
+          "blockId": "ClassD.route",
+          "role": "Dispatch the request to the selected complexity path and normalize its result."
+        },
+        {
+          "blockId": "ClassE",
+          "role": "simple coordinator"
+        },
+        {
+          "blockId": "ClassE.execute",
+          "role": "Coordinate a rule decision and one local state mutation."
+        },
+        {
+          "blockId": "ClassF",
+          "role": "rule engine"
+        },
+        {
+          "blockId": "ClassF.evaluate",
+          "role": "Compute an adjusted value and acceptance decision from request content."
+        },
+        {
+          "blockId": "ClassG",
+          "role": "state mutator"
+        },
+        {
+          "blockId": "ClassG.apply",
+          "role": "Persist a local account total and return the new state."
+        },
+        {
+          "blockId": "ClassG.read",
+          "role": "Read current local state without mutation."
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "specification",
+          "label": "Simple pipeline specification",
+          "location": {
+            "path": "./test/structural_spec.cpp",
+            "line": 23,
+            "column": 1
+          }
+        },
+        {
+          "kind": "main",
+          "label": "ClassA — Main component",
+          "location": {
+            "path": "./include/structural_demo/core.h",
+            "line": 45,
+            "column": 1
+          }
+        },
+        {
+          "kind": "main",
+          "label": "ClassB — Input gateway",
+          "location": {
+            "path": "./include/structural_demo/core.h",
+            "line": 13,
+            "column": 1
+          }
+        },
+        {
+          "kind": "main",
+          "label": "ClassC — Request parser",
+          "location": {
+            "path": "./include/structural_demo/core.h",
+            "line": 22,
+            "column": 1
+          }
+        },
+        {
+          "kind": "main",
+          "label": "ClassD — Scenario router",
+          "location": {
+            "path": "./include/structural_demo/core.h",
+            "line": 31,
+            "column": 1
+          }
+        },
+        {
+          "kind": "main",
+          "label": "ClassE — Simple coordinator",
+          "location": {
+            "path": "./include/structural_demo/simple.h",
+            "line": 35,
+            "column": 1
+          }
+        },
+        {
+          "kind": "main",
+          "label": "ClassF — Rule engine",
+          "location": {
+            "path": "./include/structural_demo/simple.h",
+            "line": 15,
+            "column": 1
+          }
+        },
+        {
+          "kind": "main",
+          "label": "ClassG — State mutator",
+          "location": {
+            "path": "./include/structural_demo/simple.h",
+            "line": 24,
+            "column": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "Scenario2",
+      "title": "Nested business flow",
+      "actor": "StructuralSystem caller",
+      "startingState": "The request is authorized and has unnormalized pricing tags.",
+      "action": "The caller submits the request through the nested route.",
+      "result": "The request is enriched, priced, and recorded at a new audit revision.",
+      "participants": [
+        {
+          "blockId": "ClassA",
+          "role": "main component"
+        },
+        {
+          "blockId": "ClassA.run",
+          "role": "Own the end-to-end request lifecycle and completion boundary."
+        },
+        {
+          "blockId": "ClassB",
+          "role": "input gateway"
+        },
+        {
+          "blockId": "ClassB.accept",
+          "role": "Reject empty input and normalize the external request boundary."
+        },
+        {
+          "blockId": "ClassC",
+          "role": "request parser"
+        },
+        {
+          "blockId": "ClassC.parse",
+          "role": "Convert serialized input into a validated domain request."
+        },
+        {
+          "blockId": "ClassD",
+          "role": "scenario router"
+        },
+        {
+          "blockId": "ClassD.route",
+          "role": "Dispatch the request to the selected complexity path and normalize its result."
+        },
+        {
+          "blockId": "ClassH",
+          "role": "nested coordinator"
+        },
+        {
+          "blockId": "ClassH.execute",
+          "role": "Advance authorization, enrichment, calculation, and audit as one nested flow."
+        },
+        {
+          "blockId": "ClassI",
+          "role": "authorization service"
+        },
+        {
+          "blockId": "ClassI.authorize",
+          "role": "Decide whether an account and amount may enter the nested flow."
+        },
+        {
+          "blockId": "ClassJ",
+          "role": "enrichment service"
+        },
+        {
+          "blockId": "ClassJ.enrich",
+          "role": "Normalize, deduplicate, and order request tags."
+        },
+        {
+          "blockId": "ClassK",
+          "role": "pricing service"
+        },
+        {
+          "blockId": "ClassK.calculate",
+          "role": "Apply multiple tag-dependent price transformations and bounds."
+        },
+        {
+          "blockId": "ClassL",
+          "role": "audit service"
+        },
+        {
+          "blockId": "ClassL.recordAudit",
+          "role": "Append an audit entry and expose its revision."
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "specification",
+          "label": "Nested business flow specification",
+          "location": {
+            "path": "./test/structural_spec.cpp",
+            "line": 34,
+            "column": 1
+          }
+        },
+        {
+          "kind": "main",
+          "label": "ClassA — Main component",
+          "location": {
+            "path": "./include/structural_demo/core.h",
+            "line": 45,
+            "column": 1
+          }
+        },
+        {
+          "kind": "main",
+          "label": "ClassB — Input gateway",
+          "location": {
+            "path": "./include/structural_demo/core.h",
+            "line": 13,
+            "column": 1
+          }
+        },
+        {
+          "kind": "main",
+          "label": "ClassC — Request parser",
+          "location": {
+            "path": "./include/structural_demo/core.h",
+            "line": 22,
+            "column": 1
+          }
+        },
+        {
+          "kind": "main",
+          "label": "ClassD — Scenario router",
+          "location": {
+            "path": "./include/structural_demo/core.h",
+            "line": 31,
+            "column": 1
+          }
+        },
+        {
+          "kind": "main",
+          "label": "ClassH — Nested coordinator",
+          "location": {
+            "path": "./include/structural_demo/nested.h",
+            "line": 57,
+            "column": 1
+          }
+        },
+        {
+          "kind": "main",
+          "label": "ClassI — Authorization service",
+          "location": {
+            "path": "./include/structural_demo/nested.h",
+            "line": 14,
+            "column": 1
+          }
+        },
+        {
+          "kind": "main",
+          "label": "ClassJ — Enrichment service",
+          "location": {
+            "path": "./include/structural_demo/nested.h",
+            "line": 23,
+            "column": 1
+          }
+        },
+        {
+          "kind": "main",
+          "label": "ClassK — Pricing service",
+          "location": {
+            "path": "./include/structural_demo/nested.h",
+            "line": 32,
+            "column": 1
+          }
+        },
+        {
+          "kind": "main",
+          "label": "ClassL — Audit service",
+          "location": {
+            "path": "./include/structural_demo/nested.h",
+            "line": 41,
+            "column": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "Scenario3",
+      "title": "Parallel aggregation",
+      "actor": "StructuralSystem caller",
+      "startingState": "Three independent calculations can run for the same request.",
+      "action": "The caller submits the request through the parallel route.",
+      "result": "All three branch values are returned and merged into one result.",
+      "participants": [
+        {
+          "blockId": "ClassA",
+          "role": "main component"
+        },
+        {
+          "blockId": "ClassA.run",
+          "role": "Own the end-to-end request lifecycle and completion boundary."
+        },
+        {
+          "blockId": "ClassB",
+          "role": "input gateway"
+        },
+        {
+          "blockId": "ClassB.accept",
+          "role": "Reject empty input and normalize the external request boundary."
+        },
+        {
+          "blockId": "ClassC",
+          "role": "request parser"
+        },
+        {
+          "blockId": "ClassC.parse",
+          "role": "Convert serialized input into a validated domain request."
+        },
+        {
+          "blockId": "ClassD",
+          "role": "scenario router"
+        },
+        {
+          "blockId": "ClassD.route",
+          "role": "Dispatch the request to the selected complexity path and normalize its result."
+        },
+        {
+          "blockId": "ClassM",
+          "role": "parallel coordinator"
+        },
+        {
+          "blockId": "ClassM.execute",
+          "role": "Fan out three independent operations and merge their values."
+        },
+        {
+          "blockId": "ClassN",
+          "role": "primary reader"
+        },
+        {
+          "blockId": "ClassN.readPrimary",
+          "role": "Read and derive the primary asynchronous value."
+        },
+        {
+          "blockId": "ClassO",
+          "role": "secondary reader"
+        },
+        {
+          "blockId": "ClassO.readSecondary",
+          "role": "Read a secondary value derived from request metadata."
+        },
+        {
+          "blockId": "ClassP",
+          "role": "compute worker"
+        },
+        {
+          "blockId": "ClassP.compute",
+          "role": "Perform stateful numeric work in an independent branch."
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "specification",
+          "label": "Parallel aggregation specification",
+          "location": {
+            "path": "./test/structural_spec.cpp",
+            "line": 45,
+            "column": 1
+          }
+        },
+        {
+          "kind": "main",
+          "label": "ClassA — Main component",
+          "location": {
+            "path": "./include/structural_demo/core.h",
+            "line": 45,
+            "column": 1
+          }
+        },
+        {
+          "kind": "main",
+          "label": "ClassB — Input gateway",
+          "location": {
+            "path": "./include/structural_demo/core.h",
+            "line": 13,
+            "column": 1
+          }
+        },
+        {
+          "kind": "main",
+          "label": "ClassC — Request parser",
+          "location": {
+            "path": "./include/structural_demo/core.h",
+            "line": 22,
+            "column": 1
+          }
+        },
+        {
+          "kind": "main",
+          "label": "ClassD — Scenario router",
+          "location": {
+            "path": "./include/structural_demo/core.h",
+            "line": 31,
+            "column": 1
+          }
+        },
+        {
+          "kind": "main",
+          "label": "ClassM — Parallel coordinator",
+          "location": {
+            "path": "./include/structural_demo/parallel.h",
+            "line": 42,
+            "column": 1
+          }
+        },
+        {
+          "kind": "main",
+          "label": "ClassN — Primary reader",
+          "location": {
+            "path": "./include/structural_demo/parallel.h",
+            "line": 9,
+            "column": 1
+          }
+        },
+        {
+          "kind": "main",
+          "label": "ClassO — Secondary reader",
+          "location": {
+            "path": "./include/structural_demo/parallel.h",
+            "line": 18,
+            "column": 1
+          }
+        },
+        {
+          "kind": "main",
+          "label": "ClassP — Compute worker",
+          "location": {
+            "path": "./include/structural_demo/parallel.h",
+            "line": 27,
+            "column": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "Scenario4",
+      "title": "Durable completion",
+      "actor": "StructuralSystem caller",
+      "startingState": "A request may already have a persisted revision and value.",
+      "action": "The caller submits the request through the durable route twice.",
+      "result": "Each call advances durable state and completes save, journal, and notification effects.",
+      "participants": [
+        {
+          "blockId": "ClassA",
+          "role": "main component"
+        },
+        {
+          "blockId": "ClassA.run",
+          "role": "Own the end-to-end request lifecycle and completion boundary."
+        },
+        {
+          "blockId": "ClassB",
+          "role": "input gateway"
+        },
+        {
+          "blockId": "ClassB.accept",
+          "role": "Reject empty input and normalize the external request boundary."
+        },
+        {
+          "blockId": "ClassC",
+          "role": "request parser"
+        },
+        {
+          "blockId": "ClassC.parse",
+          "role": "Convert serialized input into a validated domain request."
+        },
+        {
+          "blockId": "ClassD",
+          "role": "scenario router"
+        },
+        {
+          "blockId": "ClassD.route",
+          "role": "Dispatch the request to the selected complexity path and normalize its result."
+        },
+        {
+          "blockId": "ClassQ",
+          "role": "durable coordinator"
+        },
+        {
+          "blockId": "ClassQ.execute",
+          "role": "Load durable state, calculate the next revision, and commit three side effects in parallel."
+        },
+        {
+          "blockId": "ClassR",
+          "role": "repository"
+        },
+        {
+          "blockId": "ClassR.load",
+          "role": "Load a durable record or create its empty state."
+        },
+        {
+          "blockId": "ClassR.save",
+          "role": "Persist the next record revision."
+        },
+        {
+          "blockId": "ClassS",
+          "role": "journal"
+        },
+        {
+          "blockId": "ClassS.append",
+          "role": "Append an immutable journal representation of the committed state."
+        },
+        {
+          "blockId": "ClassT",
+          "role": "notification gateway"
+        },
+        {
+          "blockId": "ClassT.notify",
+          "role": "Deliver an asynchronous completion notification and track deliveries."
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "specification",
+          "label": "Durable completion specification",
+          "location": {
+            "path": "./test/structural_spec.cpp",
+            "line": 57,
+            "column": 1
+          }
+        },
+        {
+          "kind": "main",
+          "label": "ClassA — Main component",
+          "location": {
+            "path": "./include/structural_demo/core.h",
+            "line": 45,
+            "column": 1
+          }
+        },
+        {
+          "kind": "main",
+          "label": "ClassB — Input gateway",
+          "location": {
+            "path": "./include/structural_demo/core.h",
+            "line": 13,
+            "column": 1
+          }
+        },
+        {
+          "kind": "main",
+          "label": "ClassC — Request parser",
+          "location": {
+            "path": "./include/structural_demo/core.h",
+            "line": 22,
+            "column": 1
+          }
+        },
+        {
+          "kind": "main",
+          "label": "ClassD — Scenario router",
+          "location": {
+            "path": "./include/structural_demo/core.h",
+            "line": 31,
+            "column": 1
+          }
+        },
+        {
+          "kind": "main",
+          "label": "ClassQ — Durable coordinator",
+          "location": {
+            "path": "./include/structural_demo/durable.h",
+            "line": 47,
+            "column": 1
+          }
+        },
+        {
+          "kind": "main",
+          "label": "ClassR — Repository",
+          "location": {
+            "path": "./include/structural_demo/durable.h",
+            "line": 16,
+            "column": 1
+          }
+        },
+        {
+          "kind": "main",
+          "label": "ClassS — Journal",
+          "location": {
+            "path": "./include/structural_demo/durable.h",
+            "line": 27,
+            "column": 1
+          }
+        },
+        {
+          "kind": "main",
+          "label": "ClassT — Notification gateway",
+          "location": {
+            "path": "./include/structural_demo/durable.h",
+            "line": 37,
+            "column": 1
+          }
+        }
+      ]
+    }
+  ]
+}

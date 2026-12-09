@@ -168,7 +168,7 @@ Review state persists across view closure and extension reload for the same work
 
 ## End-to-end demonstration
 
-Milestone 1 is demonstrated with the reservation-safety example in `examples/reservation-demo/`. It has:
+Milestone 1 is demonstrated with the reservation-safety example in the sibling `viewer-demo-projects/reservation-demo/`. It has:
 
 - one documented slice promise;
 - two or more primary scenarios;
@@ -180,7 +180,7 @@ The selected example declares one central intent and three primary scenarios: su
 
 Executed end-to-end evidence on code-server v4.138.0:
 
-- Generated a workspace-bound descriptor with `npm run demo:descriptor` and loaded all six items through the CLI/bridge/extension path.
+- Generated a workspace-bound descriptor from `viewer-demo-projects` with `npm run descriptor:reservation` and loaded all six items through the CLI/bridge/extension path.
 - Opened the first specification at line 14 and marked its declared intent understood.
 - Advanced to the idempotent-retry intent and recorded the pending question “How is request identity protected from content drift?” without advancing.
 - Closed and reopened the view; progress and the question remained.
@@ -240,3 +240,17 @@ The real demonstration slice remains to be selected before milestone acceptance.
 ## Deferred direction
 
 Later milestones may add Codex-driven slice construction, richer semantic relationships, specification authoring, safe edits, approval workflows, MCP/plugin packaging, and empirical measures of review comprehension. They should build on evidence from this milestone rather than expanding the editor protocol speculatively.
+
+## Additional structural demo
+
+The post-MS1 structural demo adds twenty classes, twenty-two methods, and four increasing-complexity scenarios. The descriptor optionally carries class hierarchy, method locations and intents, scenario complexity, and recursive sequence steps for nested calls, parallel branches, state changes, and I/O.
+
+The Review Canvas now provides three synchronized modes:
+
+- **Review:** intent-centered TEST/MAIN evidence cards;
+- **Structure:** expandable class hierarchy with method detail and source navigation;
+- **Sequence:** scenario call traces with nested calls, parallel branches, state changes, and I/O effects.
+
+All 32 extension/protocol tests and all 10 sibling demo tests pass. Live verification displayed the hierarchy, parallel Scenario3 branches, durable Scenario4 persistence/journal/notification branches, and navigated from `ClassT.notify()` to `viewer-demo-projects/structural-demo/src/durable.ts:41` when the `PGs` repository root is the review workspace.
+
+The sibling `structural-demo-cpp` translates the same twenty classes, twenty-two methods, and four scenarios to C++17. CMake builds a static library plus separate specification and coverage executables; both CTest tests pass. The C++ descriptor reuses the semantic hierarchy/sequence model while remapping source locations and snake_case method names. Live verification rendered the C++ durable parallel branches and opened `ClassT::notify` at `viewer-demo-projects/structural-demo-cpp/src/durable.cpp:24`.

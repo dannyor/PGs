@@ -56,3 +56,47 @@ test("coverage for 3.2: empty questions are rejected", async () => {
 
   assert.throws(() => askQuestion(progress, "spec-1", "   "), /must not be empty/);
 });
+
+test("structural descriptors validate class hierarchy and sequence endpoints", () => {
+  const candidate = structuredClone(descriptor()) as unknown as Record<string, unknown>;
+  candidate.entities = [
+    {
+      id: "ClassA",
+      name: "ClassA",
+      role: "main",
+      location: { path: "src/a.ts", line: 1, column: 1 },
+      methods: [{ id: "ClassA.run", name: "run", intent: "run flow", complexity: "complex", location: { path: "src/a.ts", line: 2, column: 1 } }]
+    },
+    {
+      id: "ClassB",
+      name: "ClassB",
+      role: "worker",
+      parentId: "ClassA",
+      location: { path: "src/b.ts", line: 1, column: 1 },
+      methods: [{ id: "ClassB.work", name: "work", intent: "do work", complexity: "moderate", location: { path: "src/b.ts", line: 2, column: 1 } }]
+    }
+  ];
+  candidate.scenarios = [{
+    id: "1.1",
+    title: "flow",
+    behavior: "run one nested flow",
+    complexity: "nested",
+    sequence: [{
+      type: "call",
+      id: "call-1",
+      from: "ClassA",
+      to: "ClassB",
+      methodId: "ClassB.work",
+      label: "delegate work",
+      children: [{ type: "state", id: "state-1", owner: "ClassB", label: "state changes" }]
+    }]
+  }];
+
+  const parsed = parseReviewDescriptor(candidate);
+  assert.equal(parsed.entities?.[1]?.parentId, "ClassA");
+  assert.equal(parsed.scenarios[0]?.sequence?.[0]?.type, "call");
+
+  const badParent = structuredClone(candidate) as Record<string, unknown>;
+  (badParent.entities as Array<Record<string, unknown>>)[1]!.parentId = "Missing";
+  assert.throws(() => parseReviewDescriptor(badParent), /unknown parent Missing/);
+});

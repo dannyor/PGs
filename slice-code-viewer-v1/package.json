@@ -19,8 +19,7 @@
   "scripts": {
     "build": "npm run clean && tsc -p tsconfig.json && node scripts/build-extension.mjs",
     "clean": "node scripts/clean.mjs",
-    "demo:descriptor": "node examples/reservation-demo/create-descriptor.mjs",
-    "test": "npm run build && node --test dist/test/*.test.js dist/examples/reservation-demo/test/*.test.js",
+    "test": "npm run build && node --test dist/test/*.test.js",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "contributes": {

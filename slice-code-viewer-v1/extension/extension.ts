@@ -141,6 +141,7 @@ export function activate(context: vscode.ExtensionContext): void {
 
   canvasProvider = new ReviewCanvasProvider(() => session.current, {
     open: async (item) => openItem(item),
+    openLocation: reveal,
     markUnderstood: async (itemId) => session.markUnderstood(itemId),
     skip: async (itemId) => session.skip(itemId),
     ask: async (itemId, text) => session.ask(itemId, text)

@@ -10,10 +10,50 @@ export interface SourceLocation {
   column: number;
 }
 
+export type ScenarioComplexity = "simple" | "nested" | "parallel" | "durable";
+
+export type SequenceStep =
+  | {
+      type: "call";
+      id: string;
+      from: string;
+      to: string;
+      methodId: string;
+      label: string;
+      children?: SequenceStep[];
+    }
+  | {
+      type: "parallel";
+      id: string;
+      label: string;
+      branches: Array<{ label: string; steps: SequenceStep[] }>;
+    }
+  | { type: "state"; id: string; owner: string; label: string }
+  | { type: "io"; id: string; owner: string; label: string };
+
 export interface SliceScenario {
   id: string;
   title: string;
   behavior: string;
+  complexity?: ScenarioComplexity;
+  sequence?: SequenceStep[];
+}
+
+export interface StructureMethod {
+  id: string;
+  name: string;
+  intent: string;
+  complexity: "simple" | "moderate" | "complex";
+  location: SourceLocation;
+}
+
+export interface StructureEntity {
+  id: string;
+  name: string;
+  role: string;
+  parentId?: string;
+  location: SourceLocation;
+  methods: StructureMethod[];
 }
 
 export interface ReviewItem {
@@ -35,6 +75,7 @@ export interface ReviewDescriptor {
   workspaceId: string;
   scenarios: SliceScenario[];
   items: ReviewItem[];
+  entities?: StructureEntity[];
 }
 
 export interface ReviewQuestion {

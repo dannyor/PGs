@@ -12,5 +12,5 @@
     "types": ["node", "vscode"],
     "resolveJsonModule": true
   },
-  "include": ["bridge/**/*.ts", "examples/**/*.ts", "extension/**/*.ts", "protocol/**/*.ts", "test/**/*.ts"]
+  "include": ["bridge/**/*.ts", "extension/**/*.ts", "protocol/**/*.ts", "test/**/*.ts"]
 }
