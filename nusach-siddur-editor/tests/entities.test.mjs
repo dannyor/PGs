@@ -19,3 +19,25 @@ test('Hebrew editing preserves niqqud, spaces and terminal newlines exactly',()=
   let doc=createDocument(sections);const expected=sample+ending;doc=replaceBody(doc,findHeading(doc,'פרק','תפילה'),expected);const h=findHeading(doc,'פרק','תפילה');assert.equal(doc.slice(h.body,h.end).replace(/^\r?\n/,'').replace(/\r?\n\r?\n$/,''),expected);
  }
 });
+test('Legacy sections and bundled sections default to mandatory; checkbox metadata is not part of the name',()=>{
+ assert(parseEntities(defaultSource).every(s=>s.mandatory));
+ const sections=parseEntities('- ישן\n  - א\n- [x] חובה\n  - ב\n- [ ] רשות\n  - ג');
+ assert.deepEqual(sections.map(s=>[s.name,s.mandatory]),[['ישן',true],['חובה',true],['רשות',false]]);
+ const doc=createDocument(sections);assert(findHeading(doc,'חובה'));assert(!findHeading(doc,'רשות'));assert(!findHeading(completeDocument(doc,sections),'רשות'));
+});
+test('Optional inclusion survives save/open; exclusion retains text and mandatory promotion restores inclusion',()=>{
+ const optional=parseEntities('- [ ] רשות\n  - תפילה')[0];
+ let doc=api.setSectionIncluded('',optional,true);doc=replaceBody(doc,findHeading(doc,'רשות','תפילה'),'תוכן שמור');
+ doc=api.setSectionIncluded(doc,optional,false);assert(!api.sectionIncluded(doc,optional));assert(doc.includes('תוכן שמור'));
+ assert(!api.sectionIncluded(completeDocument(doc,[optional]),optional));
+ doc=api.setSectionIncluded(doc,optional,true);assert(api.sectionIncluded(doc,optional));assert(doc.includes('תוכן שמור'));assert(!doc.includes('nusach-excluded'));
+ assert(api.sectionIncluded(api.setSectionIncluded(doc,optional,false),{...optional,mandatory:true}));
+});
+
+test('Saving trims body endings while retaining internal whitespace, niqqud and heading separators',()=>{
+ const input='# פרק\n\n## א\n\nתֵּֽפֶן  בפנים\nשורה שנייה  \n\n\n## ב\n\nסוף \t\n\n';
+ const cleaned=api.trimSectionText(input);const a=findHeading(cleaned,'פרק','א'),b=findHeading(cleaned,'פרק','ב');
+ assert.equal(cleaned.slice(a.body,a.end),'\nתֵּֽפֶן  בפנים\nשורה שנייה\n\n');
+ assert.equal(cleaned.slice(b.body,b.end),'\nסוף\n\n');assert.equal(api.trimSectionText(cleaned),cleaned);
+ assert.equal(api.trimSectionText('no headings  '),'no headings  ');
+});

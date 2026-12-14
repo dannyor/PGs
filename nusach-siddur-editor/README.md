@@ -21,19 +21,19 @@ The draft contract documents heading levels, import/export behavior, current lim
 
 ## Agreed scripture and variant conventions
 
-These are documented decisions, not implemented editor features yet. See the [format contract](docs/file-format.md#agreed-scripture-and-variant-notation) for examples, limits, and remaining decisions.
+These conventions are implemented; markers remain editable in the source. See the [format contract](docs/file-format.md#agreed-scripture-and-variant-notation) for examples, limits, and remaining decisions.
 
 - Shared scripture passages use references such as `{{scripture: תהילים 145:1-21}}` instead of duplicating verses in every nusach.
 - Optional passages are variants. The two kinds use `[טקסט חלופי]` and `[[טקסט חלופי]]`, without labels or conditions.
-- Variants are independent and never nested; neither kind may contain another variant.
+- Variants are independent and never nested; neither kind may contain another variant. The toolbar inserts the markers, distinct styles identify each kind, and malformed variants are underlined. Settings includes an editable local shared scripture collection; unresolved references are explicitly shown.
 
 ## Single-element editor
 
 - Edit Hebrew text with right-to-left layout.
 - Support text selection, copy/paste, and undo/redo.
 - Allow insertion and editing of niqqud (ניקוד).
-- Offer niqqud choices in a scrollable popup.
-- Preserve the target letter and editing position while the popup is open. Choosing a niqqud mark applies it to the target Hebrew letter and returns focus to the text.
+- Offer niqqud choices in a scrollable vertical ruler on the right, highlighting the caret letter’s active marks.
+- Preserve the target letter and editing position while using the ruler. Choosing a niqqud mark applies it to the target Hebrew letter and returns focus to the text.
 - Receive the selected element's name and text, and report text changes to the containing application.
 
 The first implementation's character picker covers niqqud, not punctuation. Cantillation marks and other special characters are outside this initial picker scope.
@@ -55,9 +55,9 @@ npm run dev
 
 Open the local URL printed by the development server. `npm run build` checks TypeScript and builds the app.
 
-The app starts with no document open. New creates an empty siddur structure; Open loads an existing file. Use the section navigation to select any prayer element in the active structure (53 in the bundled default). Sections only group the listed elements. Select a letter in the editing area, press **ניקוד**, and choose a mark from the scrollable popup. Vowels replace existing vowels; dagesh and shin/sin dots are handled separately. The popup also offers removal of the letter's niqqud.
+The app starts with no document open. New creates an empty siddur with its mandatory sections; Open loads an existing file. Use the section navigation to select any prayer element in the active structure (53 in the bundled default). Sections only group the listed elements. Place the caret on a letter and choose a mark from the right-side ruler. Active marks are highlighted; the others are dimmed. Vowels replace existing vowels; dagesh and shin/sin dots are handled separately. The ruler also offers removal of the letter's niqqud.
 
-The layout adapts to narrow screens. The File menu provides New, Open, Save, and Save As. New creates all sections and elements from the active structure (bundled default: `entities.md`), with section headings at level 1 and element headings at level 2. Open accepts Markdown and fills in missing sections and elements with blank text. Every listed prayer element can be edited independently. Section headings serve only to group elements. Additional headings and text are preserved on export. The navigation is available on desktop and mobile. Save writes back to the opened file in the desktop app and in browsers supporting File System Access. Save As chooses a new destination, suggesting the nusach name plus `.md`. Other browsers download a copy. New, Open, and Close offer Save / Discard / Cancel for unsaved changes; browser tab closure uses the browser’s own warning. A download does not mark the document saved because its completion cannot be verified.
+The layout adapts to narrow screens. The File menu provides New, Open, Save, and Save As. New creates mandatory sections and their elements from the active structure (bundled default: `entities.md`), with section headings at level 1 and element headings at level 2. Open accepts Markdown, fills in missing mandatory sections, and completes elements in included sections with blank text. Every listed prayer element can be edited independently. Section headings serve only to group elements. Additional headings and text are preserved on export. The navigation is available on desktop and mobile. Save writes back to the opened file in the desktop app and in browsers supporting File System Access. Save As chooses a new destination, suggesting the nusach name plus `.md`. Other browsers download a copy. New, Open, and Close offer Save / Discard / Cancel for unsaved changes; browser tab closure uses the browser’s own warning. A download does not mark the document saved because its completion cannot be verified.
 
 The title contains an editable **שם הנוסח:** field. The name is stored in a Markdown comment (`nusach-name` with a JSON string value) and new-file/Save As dialogs suggest the name field followed by `.md`; opening a file sets the name from its filename without the `.md` (or `.markdown`) extension. The title shows the opened filename and a modified indicator. Editing the name field does not rename an existing file; use Save As to choose a new filename.
 
@@ -99,7 +99,7 @@ The bundled default is [entities.md](entities.md). The earlier [prayer-elements-
 
 The **מבנה הסידור** tab directly edits the two-level Markdown list. Import applies a validated external list, Export writes the draft to a separate file, and Reset restores the bundled default. Apply / Refresh validates the edited draft before changing navigation. The adjacent **עריכה** tab edits prayer text. Switching tabs retains both editors; unapplied structure drafts are also remembered locally. A valid structure has one or more sections, each with one or more elements; section names are unique, element names are unique within their section, and section names cannot also be element names. Blank lines and Markdown headings are allowed; unsupported list nesting and other text produce a line-specific error.
 
-The active structure is remembered app-wide on this device, independently of the current siddur file. New and Open use it without rebuilding the application. Changes update navigation immediately after applying. Existing siddur text and headings are preserved, including removed/renamed elements; they become visible again if the corresponding structure names are restored. Missing elements are added blank. Adding elements to an open document marks it modified. Structure changes reset text undo/redo history so undo cannot restore a document incompatible with the new navigation. Loading/exporting structure files never changes the opened siddur’s save destination.
+The active structure is remembered app-wide on this device, independently of the current siddur file. New and Open use it without rebuilding the application. Changes update navigation immediately after applying. Existing siddur text and headings are preserved, including removed/renamed elements; they become visible again if the corresponding structure names are restored. Missing elements in present sections and missing mandatory sections are added blank. Adding elements to an open document marks it modified. Structure changes reset text undo/redo history so undo cannot restore a document incompatible with the new navigation. Loading/exporting structure files never changes the opened siddur’s save destination.
 
 Native verification also covers applying a custom structure and restoring the default navigation. The native dialog library is pinned through Cargo.lock; its current release avoids the earlier macOS directory/filename mix-up. macOS application Quit is routed through the same unsaved-change decision as closing the window.
 
@@ -109,3 +109,15 @@ The status bar shows the opened siddur’s full native path (selectable, with a 
 Prayer text editing uses CodeMirror 6 with fixed Hebrew direction, wrapping, and a drawn bidi-aware caret. This replaces the native WebKit textarea, whose cursor could appear on the left of a new empty Hebrew line despite a correct logical selection offset. Document text, including niqqud and final newlines, is preserved. The reported מוֹדֶה אֲנִי paragraph was checked in an isolated native app along with further typing/Enter, undo, and niqqud selection. The user’s open document was not changed during these checks.
 
 The application shell stays within the window. Menus, tabs, document controls, and the status bar remain visible while long prayer text scrolls inside CodeMirror. The section navigation and structure source textarea scroll independently.
+
+## Section requirements
+
+The Structure tab edits section requirements using חובה checkboxes or Markdown: `- [x]` means mandatory, `- [ ]` means optional. Plain legacy section lines default to mandatory; all existing bundled sections are mandatory. Apply refreshes navigation. Optional sections can be included per nusach using sidebar checkboxes. Exclusion preserves their text and is saved in the nusach file; mandatory sections remain included. See the [format contract](docs/file-format.md#mandatory-and-optional-sections).
+
+Markers also support optional remark-first syntax: `["הערה" | טקסט]`, `[["הערה" | טקסט]]`, and `{{scripture: "הערה" | תהילים 145:1-21}}`. Click the ⓘ indicator to read the remark; edit its quoted source to change it. Existing markers without remarks remain valid.
+
+Settings → Font also offers **סת״ם ספרד · Stam Sefarad CLM**, bundled unmodified from the supplied archive. The font preview includes `אַל־תֵּֽפֶן` for checking vowel/meteg positioning. Arial is the default and is activated once for existing installations by the latest update. Subsequent font selections are retained.
+
+Niqqud is edited using the persistent vertical ruler on the right of the prayer editor. Every niqqud button uses the caret’s letter; its active marks are highlighted and other marks are dimmed. Vowels are in the right ruler; combining companion marks (meteg, dagesh and shin/sin dots) are in the bottom ruler. Clicking a mark applies it; clicking an active mark removes it. Vowels replace other vowels, while dagesh, shin/sin dots and meteg are handled separately. The ruler scrolls independently and keeps the editor selection when clicked.
+
+The prayer font selector now contains only **סת״ם ספרד עם ניקוד** (the supplied StamSefaradNikudPrototype.ttf) and **Arial**. Arial remains the default; obsolete stored font choices fall back to Arial. Both niqqud rulers use the selected prayer font. The modified font, copyright notice, and supplied rebuild-source archive are packaged locally for offline use.
