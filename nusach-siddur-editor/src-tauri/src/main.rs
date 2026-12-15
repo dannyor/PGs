@@ -43,6 +43,18 @@ async fn open_document(app: tauri::AppHandle) -> Result<Option<OpenedFile>, Stri
     }).await.map_err(|e| e.to_string())?
 }
 
+#[tauri::command]
+async fn open_recent_document(app: tauri::AppHandle, path: String) -> Result<Option<OpenedFile>, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let path = PathBuf::from(path);
+        let extension = path.extension().and_then(|s| s.to_str()).unwrap_or("").to_ascii_lowercase();
+        if !path.is_absolute() || !["md", "markdown"].contains(&extension.as_str()) { return Err("Invalid Markdown file path".into()); }
+        let text = fs::read_to_string(&path).map_err(|e| e.to_string())?;
+        *app.state::<DocumentPath>().0.lock().map_err(|e| e.to_string())? = Some(path.clone());
+        Ok(Some(file_info(&path, text)))
+    }).await.map_err(|e| e.to_string())?
+}
+
 // Structure-file dialogs deliberately do not touch DocumentPath.
 #[tauri::command]
 async fn open_structure() -> Result<Option<OpenedFile>, String> {
@@ -114,7 +126,7 @@ fn main() {
         .on_menu_event(|app, event| {
             if event.id().as_ref() == "request-quit" { let _ = app.emit("request-close", ()); }
         })
-        .invoke_handler(tauri::generate_handler![open_document, save_document, open_structure, export_structure, reset_document, set_title, quit_app])
+        .invoke_handler(tauri::generate_handler![open_recent_document,open_document, save_document, open_structure, export_structure, reset_document, set_title, quit_app])
         .on_window_event(|window, event| {
             if let tauri::WindowEvent::CloseRequested { api, .. } = event {
                 api.prevent_close(); let _ = window.emit("request-close", ());
